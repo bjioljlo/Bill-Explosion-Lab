@@ -71,6 +71,10 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 使用 Google Analytics 4。在 `src/consts.ts` 的 `GA4_MEASUREMENT_ID` 填入評估 ID（G- 開頭）就會啟用，留空則不載入。只在正式建置時啟用，本機開發不會計入流量。
 
+## 留言
+
+文章頁和作品頁底部有 [Giscus](https://giscus.app/zh-TW) 留言區，留言存在本儲存庫的 GitHub Discussions（Announcements 分類），訪客用 GitHub 帳號登入即可留言。設定在 `src/consts.ts` 的 `GISCUS`，`categoryId` 留空就不顯示。留言區配色是 `public/giscus-cyberpunk.css`。
+
 ## 部署
 
 推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。

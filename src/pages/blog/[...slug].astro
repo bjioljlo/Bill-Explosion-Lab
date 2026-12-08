@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
 import { getPosts } from '../../data';
 import { url, formatDate } from '../../utils';
 
@@ -33,4 +34,5 @@ const { title, description, pubDate, updatedDate, tags, image, imageAlt } = post
     )}
     <Content />
   </article>
+  <Comments />
 </BaseLayout>

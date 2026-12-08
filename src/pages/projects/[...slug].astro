@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
 import { getProjects } from '../../data';
 import { formatDate } from '../../utils';
 
@@ -24,4 +25,5 @@ const { title, summary, date, tech, repo, demo, image, imageAlt } = project.data
     </p>
     <Content />
   </article>
+  <Comments />
 </BaseLayout>

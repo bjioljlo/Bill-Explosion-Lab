@@ -10,3 +10,14 @@ export const DEFAULT_OG_IMAGE = '/og-default.jpg';
  * 留空就不載入追蹤程式；只在正式建置時啟用，本機開發不會計入流量。
  */
 export const GA4_MEASUREMENT_ID = 'G-GX04DEXQE2';
+
+/**
+ * Giscus 留言設定（留言存在 GitHub Discussions）。
+ * categoryId 從 https://giscus.app/zh-TW 取得；留空就不顯示留言區。
+ */
+export const GISCUS = {
+  repo: 'bjioljlo/Bill-Explosion-Lab',
+  repoId: 'R_kgDOWLQBhA',
+  category: 'Announcements',
+  categoryId: '',
+};
