@@ -15,12 +15,12 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
 <BaseLayout title={title} description={description}>
   <article class="prose">
     <h1>{title}</h1>
-    <p class="muted">
+    <p class="meta">
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
       {updatedDate && <span>（更新於 {formatDate(updatedDate)}）</span>}
     </p>
     {tags.length > 0 && (
-      <ul class="tags">{tags.map((tag) => <li><a class="tag" href={url(`/tags/${tag}/`)}>#{tag}</a></li>)}</ul>
+      <ul class="tags">{tags.map((tag) => <li><a class="tag" href={url(`/blog/?tag=${encodeURIComponent(tag)}`)}>#{tag}</a></li>)}</ul>
     )}
     <Content />
   </article>
