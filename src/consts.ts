@@ -21,3 +21,6 @@ export const GISCUS = {
   category: 'Announcements',
   categoryId: 'DIC_kwDOWLQBhM4DM-3z',
 };
+
+/** 正式站的 base 路徑（GitHub Pages）。PR 預覽時網站在根目錄，但 canonical 等網址仍指向正式站。 */
+export const PROD_BASE = '/Bill-Explosion-Lab';

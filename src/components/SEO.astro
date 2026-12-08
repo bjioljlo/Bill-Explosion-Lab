@@ -1,7 +1,7 @@
 ---
 // 每頁的 SEO 與社群分享預覽（Open Graph / Twitter Card / JSON-LD）
 import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, DEFAULT_OG_IMAGE, GITHUB_URL } from '../consts';
-import { url } from '../utils';
+import { prodURL, stripBase } from '../utils';
 
 export interface SEOProps {
   title?: string;
@@ -29,8 +29,9 @@ const {
 } = Astro.props as SEOProps;
 
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const imageURL = /^https?:\/\//.test(image) ? image : new URL(url(image), Astro.site).href;
+// 一律指向正式站（PR 預覽也是），避免預覽站被當成重複內容
+const canonical = prodURL(stripBase(Astro.url.pathname), Astro.site);
+const imageURL = /^https?:\/\//.test(image) ? image : prodURL(image, Astro.site);
 const alt = imageAlt ?? title ?? SITE_TITLE;
 
 const jsonLd =
@@ -52,7 +53,7 @@ const jsonLd =
         '@type': 'WebSite',
         name: SITE_TITLE,
         description,
-        url: new URL(url('/'), Astro.site).href,
+        url: prodURL('/', Astro.site),
         author: { '@type': 'Person', name: AUTHOR, url: GITHUB_URL },
       };
 ---
