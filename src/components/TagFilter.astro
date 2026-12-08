@@ -1,0 +1,59 @@
+---
+// 文章標籤篩選器：點標籤即時篩選列表，網址會同步成 ?tag=xxx，可分享或加書籤。
+interface Props { tags: { name: string; count: number }[]; total: number; }
+const { tags, total } = Astro.props;
+---
+<div class="filter" data-tag-filter>
+  <div class="filter-label">&gt; FILTER_BY_TAG</div>
+  <div class="filter-buttons">
+    <button type="button" data-tag="" aria-pressed="true">全部<span class="count">{total}</span></button>
+    {tags.map(({ name, count }) => (
+      <button type="button" data-tag={name} aria-pressed="false">#{name}<span class="count">{count}</span></button>
+    ))}
+  </div>
+  <div class="filter-status" aria-live="polite" data-filter-status></div>
+</div>
+<p class="empty" data-filter-empty hidden>&gt; 找不到符合的文章_</p>
+
+<script>
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-tag-filter]');
+    const list = document.querySelector<HTMLElement>('[data-post-list]');
+    if (!root || !list) return;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-tag]')];
+    const items = [...list.querySelectorAll<HTMLElement>(':scope > li')];
+    const status = root.querySelector<HTMLElement>('[data-filter-status]')!;
+    const empty = document.querySelector<HTMLElement>('[data-filter-empty]')!;
+
+    function apply(tag: string, push: boolean) {
+      if (tag && !buttons.some((b) => b.dataset.tag === tag)) tag = '';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tag === tag)));
+      let shown = 0;
+      for (const li of items) {
+        const tags: string[] = JSON.parse(li.dataset.tags || '[]');
+        const match = !tag || tags.includes(tag);
+        li.hidden = !match;
+        if (match) shown++;
+      }
+      status.textContent = tag ? `> #${tag}：${shown} 篇文章` : `> 全部：${shown} 篇文章`;
+      empty.hidden = shown > 0;
+      if (push) {
+        const u = new URL(location.href);
+        if (tag) u.searchParams.set('tag', tag); else u.searchParams.delete('tag');
+        history.pushState({ tag }, '', u);
+      }
+    }
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.tag || '', true)));
+    // 文章列表裡的標籤也直接篩選，不重新載入
+    list.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.tag');
+      if (!a) return;
+      const tag = new URL(a.href).searchParams.get('tag');
+      if (tag) { e.preventDefault(); apply(tag, true); }
+    });
+    window.addEventListener('popstate', () => apply(new URL(location.href).searchParams.get('tag') || '', false));
+    apply(new URL(location.href).searchParams.get('tag') || '', false);
+  }
+  setup();
+</script>

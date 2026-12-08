@@ -11,16 +11,17 @@ const shown = (featured.length > 0 ? featured : projects).slice(0, 4);
 const posts = (await getPosts()).slice(0, 5);
 ---
 <BaseLayout>
-  <section>
-    <h1>嗨，我是 Bill 👋</h1>
+  <section class="hero">
+    <div class="kicker">// SYSTEM ONLINE</div>
+    <h1><span class="glitch" data-text="嗨，我是 Bill">嗨，我是 Bill</span><span class="cursor"></span></h1>
     <p class="muted">這裡放我的作品和文章。（在 src/pages/index.astro 修改這段自我介紹）</p>
   </section>
 
   <h2>精選作品</h2>
   <div class="grid">{shown.map((project) => <ProjectCard project={project} />)}</div>
-  <p><a href={url('/projects/')}>看全部作品 →</a></p>
+  <p><a class="btn" href={url('/projects/')}>看全部作品 →</a></p>
 
   <h2>最新文章</h2>
   <PostList posts={posts} />
-  <p><a href={url('/blog/')}>看全部文章 →</a></p>
+  <p><a class="btn" href={url('/blog/')}>看全部文章 →</a></p>
 </BaseLayout>

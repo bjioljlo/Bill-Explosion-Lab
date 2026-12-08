@@ -5,12 +5,15 @@ import { url, formatDate } from '../utils';
 interface Props { posts: CollectionEntry<'blog'>[]; }
 const { posts } = Astro.props;
 ---
-<ul class="list">
+<ul class="list" data-post-list>
   {posts.map((post) => (
-    <li>
-      <a href={url(`/blog/${post.id}/`)}><strong>{post.data.title}</strong></a>
+    <li data-tags={JSON.stringify(post.data.tags)}>
+      <a class="title" href={url(`/blog/${post.id}/`)}>{post.data.title}</a>
       <div><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></div>
       <div class="muted">{post.data.description}</div>
+      {post.data.tags.length > 0 && (
+        <ul class="tags">{post.data.tags.map((tag) => <li><a class="tag" href={url(`/blog/?tag=${encodeURIComponent(tag)}`)}>#{tag}</a></li>)}</ul>
+      )}
     </li>
   ))}
 </ul>

@@ -15,7 +15,7 @@ const { title, summary, date, tech, repo, demo } = project.data;
 <BaseLayout title={title} description={summary}>
   <article class="prose">
     <h1>{title}</h1>
-    <p class="muted">{formatDate(date)}</p>
+    <p class="meta">{formatDate(date)}</p>
     {tech.length > 0 && <ul class="tags">{tech.map((t) => <li class="tag">{t}</li>)}</ul>}
     <p>
       {repo && <a href={repo}>原始碼</a>}
