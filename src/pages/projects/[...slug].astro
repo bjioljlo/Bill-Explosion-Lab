@@ -10,9 +10,9 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, date, tech, repo, demo } = project.data;
+const { title, summary, date, tech, repo, demo, image, imageAlt } = project.data;
 ---
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} image={image} imageAlt={imageAlt}>
   <article class="prose">
     <h1>{title}</h1>
     <p class="meta">{formatDate(date)}</p>

@@ -12,6 +12,9 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // 選填：分享預覽圖，站內路徑（放在 public/）或完整網址，建議 1200×630
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 
@@ -26,6 +29,9 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
     featured: z.boolean().default(false),
+    // 選填：分享預覽圖，站內路徑（放在 public/）或完整網址，建議 1200×630
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 

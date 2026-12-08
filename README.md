@@ -25,6 +25,8 @@ description: '一句話摘要'
 pubDate: 2026-12-08
 tags: ['標籤']
 draft: false   # true 時不會發布
+image: '/og/my-post.jpg'   # 選填：分享預覽圖（放在 public/og/），不填就用預設圖
+imageAlt: '圖片說明'        # 選填
 ---
 
 內文用 Markdown 寫。
@@ -43,6 +45,7 @@ tech: ['Unity', 'C#']
 repo: 'https://github.com/...'   # 選填
 demo: 'https://...'              # 選填
 featured: true                   # 顯示在首頁精選
+image: '/og/my-project.jpg'      # 選填：分享預覽圖
 ---
 ```
 
@@ -56,6 +59,13 @@ featured: true                   # 顯示在首頁精選
 | `/blog/?tag=<標籤>` | 直接開啟某個標籤的篩選結果（可分享） |
 | `/about/` | 關於我 |
 | `/rss.xml` | RSS 訂閱 |
+
+## SEO 與分享預覽
+
+- 每頁自動產生 title、description、canonical、Open Graph、Twitter Card 與 JSON-LD 結構化資料（`src/components/SEO.astro`）。
+- 預設分享圖是 `public/og-default.jpg`（1200×630），原始檔在 `scripts/og-default.html`。
+- 文章或作品在開頭加上 `image` 就能換成自己的分享圖，建議尺寸 1200×630。
+- `sitemap-index.xml` 與 `robots.txt` 會在建置時自動產生。
 
 ## 部署
 
