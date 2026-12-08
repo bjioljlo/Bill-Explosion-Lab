@@ -1,0 +1,34 @@
+---
+// Giscus 留言區：每個頁面路徑對應一則 GitHub Discussion。
+// PR 預覽站不顯示，避免以不同路徑建立多餘的 Discussion。
+import { GISCUS } from '../consts';
+import { prodURL } from '../utils';
+
+// 主題一律讀正式站的檔案（giscus 需要公開網址）
+const theme = prodURL('/giscus-cyberpunk.css', Astro.site);
+const enabled = GISCUS.categoryId && !import.meta.env.IS_PREVIEW;
+---
+{enabled && (
+  <section class="comments" aria-label="留言">
+    <h2>留言</h2>
+    <p class="muted mono comments-hint">&gt; 使用 GitHub 帳號登入即可留言，留言會存在本站的 GitHub Discussions。</p>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo={GISCUS.repo}
+      data-repo-id={GISCUS.repoId}
+      data-category={GISCUS.category}
+      data-category-id={GISCUS.categoryId}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme={theme}
+      data-lang="zh-TW"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+)}

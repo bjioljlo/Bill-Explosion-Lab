@@ -1,0 +1,144 @@
+/*! Bill Explosion Lab 賽博龐克留言主題，改自 giscus 的 transparent_dark。
+ * Modified from GitHub's dark theme in primer/primitives.
+ * MIT License
+ * Copyright (c) 2018 GitHub Inc.
+ * https://github.com/primer/primitives/blob/main/LICENSE
+ */
+
+main {
+  --color-prettylights-syntax-comment: #8b949e;
+  --color-prettylights-syntax-constant: #79c0ff;
+  --color-prettylights-syntax-entity: #d2a8ff;
+  --color-prettylights-syntax-storage-modifier-import: #c9d1d9;
+  --color-prettylights-syntax-entity-tag: #7ee787;
+  --color-prettylights-syntax-keyword: #ff7b72;
+  --color-prettylights-syntax-string: #a5d6ff;
+  --color-prettylights-syntax-variable: #ffa657;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #f85149;
+  --color-prettylights-syntax-invalid-illegal-text: #f0f6fc;
+  --color-prettylights-syntax-invalid-illegal-bg: #8e1519;
+  --color-prettylights-syntax-carriage-return-text: #f0f6fc;
+  --color-prettylights-syntax-carriage-return-bg: #b62324;
+  --color-prettylights-syntax-string-regexp: #7ee787;
+  --color-prettylights-syntax-markup-list: #f2cc60;
+  --color-prettylights-syntax-markup-heading: #1f6feb;
+  --color-prettylights-syntax-markup-italic: #c9d1d9;
+  --color-prettylights-syntax-markup-bold: #c9d1d9;
+  --color-prettylights-syntax-markup-deleted-text: #ffdcd7;
+  --color-prettylights-syntax-markup-deleted-bg: #67060c;
+  --color-prettylights-syntax-markup-inserted-text: #aff5b4;
+  --color-prettylights-syntax-markup-inserted-bg: #033a16;
+  --color-prettylights-syntax-markup-changed-text: #ffdfb6;
+  --color-prettylights-syntax-markup-changed-bg: #5a1e02;
+  --color-prettylights-syntax-markup-ignored-text: #c9d1d9;
+  --color-prettylights-syntax-markup-ignored-bg: #1158c7;
+  --color-prettylights-syntax-meta-diff-range: #d2a8ff;
+  --color-prettylights-syntax-brackethighlighter-angle: #8b949e;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #484f58;
+  --color-prettylights-syntax-constant-other-reference-link: #a5d6ff;
+  --color-btn-text: #00f0ff;
+  --color-btn-bg: rgb(0 240 255 / 6%);
+  --color-btn-border: rgb(0 240 255 / 45%);
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-btn-hover-bg: rgb(0 240 255 / 15%);
+  --color-btn-hover-border: #00f0ff;
+  --color-btn-active-bg: hsl(212deg 12% 18% / 50%);
+  --color-btn-active-border: #6e7681;
+  --color-btn-selected-bg: rgb(45 51 59 / 50%);
+  --color-btn-primary-text: #07060d;
+  --color-btn-primary-bg: #ff2bd6;
+  --color-btn-primary-border: rgb(240 246 252 / 10%);
+  --color-btn-primary-shadow: 0 0 transparent;
+  --color-btn-primary-inset-shadow: 0 0 transparent;
+  --color-btn-primary-hover-bg: #ff5ce0;
+  --color-btn-primary-hover-border: rgb(240 246 252 / 10%);
+  --color-btn-primary-selected-bg: #ff2bd6;
+  --color-btn-primary-selected-shadow: 0 0 transparent;
+  --color-btn-primary-disabled-text: rgb(7 6 13 / 60%);
+  --color-btn-primary-disabled-bg: rgb(255 43 214 / 40%);
+  --color-btn-primary-disabled-border: rgb(240 246 252 / 10%);
+  --color-action-list-item-default-hover-bg: rgb(144 157 171 / 12%);
+  --color-segmented-control-bg: rgb(99 110 123 / 10%);
+  --color-segmented-control-button-bg: transparent;
+  --color-segmented-control-button-selected-border: #636e7b;
+  --color-fg-default: #e6e6f0;
+  --color-fg-muted: #8b8aa8;
+  --color-fg-subtle: #5a5878;
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: rgb(14 12 29 / 95%);
+  --color-canvas-inset: rgb(7 6 13 / 70%);
+  --color-canvas-subtle: rgb(18 14 38 / 75%);
+  --color-border-default: #2a2547;
+  --color-border-muted: #1d1934;
+  --color-neutral-muted: rgb(110 118 129 / 5%);
+  --color-neutral-subtle: rgb(110 118 129 / 10%);
+  --color-accent-fg: #00f0ff;
+  --color-accent-emphasis: #ff2bd6;
+  --color-accent-muted: rgb(0 240 255 / 40%);
+  --color-accent-subtle: rgb(0 240 255 / 10%);
+  --color-success-fg: #3fb950;
+  --color-attention-fg: #f8ef00;
+  --color-attention-muted: rgb(174 124 20 / 40%);
+  --color-attention-subtle: rgb(174 124 20 / 15%);
+  --color-danger-fg: #f85149;
+  --color-danger-muted: rgb(229 83 75 / 40%);
+  --color-danger-subtle: rgb(229 83 75 / 10%);
+  --color-primer-shadow-inset: 0 0 transparent;
+  --color-scale-gray-7: #1d1934;
+  --color-scale-blue-8: #4a0f42;
+
+  /*! Extensions from @primer/css/alerts/flash.scss */
+  --color-social-reaction-bg-hover: var(--color-scale-gray-7);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-8);
+}
+
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg");
+}
+
+.gsc-pagination-button {
+  background-color: var(--color-btn-bg);
+}
+
+.gsc-homepage-bg {
+  background: linear-gradient(135deg, #003a40, #07060d, #4a0f42);
+  background-size: 600% 600%;
+  animation: gradient 21s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 2% 0%;
+  }
+
+  50% {
+    background-position: 99% 100%;
+  }
+
+  100% {
+    background-position: 2% 0%;
+  }
+}
+
+main .gsc-loading-image {
+  background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
+}
+
+/* 賽博龐克風格補充 */
+main {
+  font-family: 'JetBrains Mono', ui-monospace, 'Noto Sans TC', 'Microsoft JhengHei', monospace;
+}
+.gsc-comment-box, .gsc-comment > div {
+  border-color: var(--color-border-default) !important;
+}
+.gsc-comment-box:focus-within {
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 14px rgb(0 240 255 / 35%);
+}
+.btn-primary:not(:disabled):hover {
+  box-shadow: 0 0 14px #ff2bd6;
+}
+.gsc-reactions-count, .gsc-comments-count {
+  color: #f8ef00;
+}
