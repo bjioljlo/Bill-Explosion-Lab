@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getPosts } from '../data';
-import { url } from '../utils';
+import { prodURL } from '../utils';
 
 export async function GET(context) {
   const posts = await getPosts();
@@ -13,7 +13,7 @@ export async function GET(context) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: url(`/blog/${post.id}/`),
+      link: prodURL(`/blog/${post.id}/`, context.site),
     })),
   });
 }

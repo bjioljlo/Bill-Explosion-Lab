@@ -10,3 +10,6 @@ export const DEFAULT_OG_IMAGE = '/og-default.jpg';
  * 留空就不載入追蹤程式；只在正式建置時啟用，本機開發不會計入流量。
  */
 export const GA4_MEASUREMENT_ID = 'G-GX04DEXQE2';
+
+/** 正式站的 base 路徑（GitHub Pages）。PR 預覽時網站在根目錄，但 canonical 等網址仍指向正式站。 */
+export const PROD_BASE = '/Bill-Explosion-Lab';

@@ -71,6 +71,14 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 使用 Google Analytics 4。在 `src/consts.ts` 的 `GA4_MEASUREMENT_ID` 填入評估 ID（G- 開頭）就會啟用，留空則不載入。只在正式建置時啟用，本機開發不會計入流量。
 
+## PR 預覽
+
+每個 PR 會由 Cloudflare Workers Builds 自動建置一個預覽網址（在 PR 的檢查項目或 Cloudflare 後台的 Previews 可以找到連結），合併前可以先實際看效果。設定檔是 `wrangler.jsonc`。
+
+- 在 Cloudflare 建置時有環境變數 `WORKERS_CI=1`，網站放在根目錄（`base: '/'`）
+- 預覽站不載入 GA4；canonical、分享圖、RSS 仍指向正式站
+- 本機模擬預覽：`WORKERS_CI=1 npm run build && WORKERS_CI=1 npm run preview`
+
 ## 部署
 
 推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。
