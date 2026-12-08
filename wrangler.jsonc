@@ -7,5 +7,7 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
-  "preview_urls": true
+  "preview_urls": true,
+  // PR 預覽（npx wrangler preview）需要這個區塊，空的即可
+  "previews": {}
 }
