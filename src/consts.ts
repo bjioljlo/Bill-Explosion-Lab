@@ -4,3 +4,9 @@ export const AUTHOR = 'Bill';
 export const GITHUB_URL = 'https://github.com/bjioljlo';
 /** 預設分享預覽圖（1200×630），位於 public/og-default.jpg */
 export const DEFAULT_OG_IMAGE = '/og-default.jpg';
+
+/**
+ * Google Analytics 4 評估 ID，格式像 G-XXXXXXXXXX（GA4 → 管理 → 資料串流 → 網頁）。
+ * 留空就不載入追蹤程式；只在正式建置時啟用，本機開發不會計入流量。
+ */
+export const GA4_MEASUREMENT_ID = '';

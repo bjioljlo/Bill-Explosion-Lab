@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 import SEO, { type SEOProps } from '../components/SEO.astro';
+import Analytics from '../components/Analytics.astro';
 import { SITE_TITLE, AUTHOR, GITHUB_URL } from '../consts';
 import { url } from '../utils';
 
@@ -25,6 +26,7 @@ const current = Astro.url.pathname;
     <SEO {...Astro.props} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('/rss.xml')} />
+    <Analytics />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
   </head>
   <body>
