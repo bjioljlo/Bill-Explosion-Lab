@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data';
+import { url } from '../../utils';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<BaseLayout title="文章" description="Bill 的文章">
+  <h1>文章</h1>
+  {tags.length > 0 && (
+    <ul class="tags">{tags.map((tag) => <li><a class="tag" href={url(`/tags/${tag}/`)}>#{tag}</a></li>)}</ul>
+  )}
+  <PostList posts={posts} />
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../data';
+import { formatDate } from '../../utils';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, date, tech, repo, demo } = project.data;
+---
+<BaseLayout title={title} description={summary}>
+  <article class="prose">
+    <h1>{title}</h1>
+    <p class="muted">{formatDate(date)}</p>
+    {tech.length > 0 && <ul class="tags">{tech.map((t) => <li class="tag">{t}</li>)}</ul>}
+    <p>
+      {repo && <a href={repo}>原始碼</a>}
+      {repo && demo && ' · '}
+      {demo && <a href={demo}>線上展示</a>}
+    </p>
+    <Content />
+  </article>
+</BaseLayout>

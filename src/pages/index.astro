@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, getProjects } from '../data';
+import { url } from '../utils';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const shown = (featured.length > 0 ? featured : projects).slice(0, 4);
+const posts = (await getPosts()).slice(0, 5);
+---
+<BaseLayout>
+  <section>
+    <h1>嗨，我是 Bill 👋</h1>
+    <p class="muted">這裡放我的作品和文章。（在 src/pages/index.astro 修改這段自我介紹）</p>
+  </section>
+
+  <h2>精選作品</h2>
+  <div class="grid">{shown.map((project) => <ProjectCard project={project} />)}</div>
+  <p><a href={url('/projects/')}>看全部作品 →</a></p>
+
+  <h2>最新文章</h2>
+  <PostList posts={posts} />
+  <p><a href={url('/blog/')}>看全部文章 →</a></p>
+</BaseLayout>

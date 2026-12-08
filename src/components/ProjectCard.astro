@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../utils';
+
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+---
+<a class="card" href={url(`/projects/${project.id}/`)}>
+  <h3>{project.data.title}</h3>
+  <p>{project.data.summary}</p>
+  {project.data.tech.length > 0 && (
+    <ul class="tags">{project.data.tech.map((t) => <li class="tag">{t}</li>)}</ul>
+  )}
+</a>
