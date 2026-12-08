@@ -19,5 +19,5 @@ export const GISCUS = {
   repo: 'bjioljlo/Bill-Explosion-Lab',
   repoId: 'R_kgDOWLQBhA',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOWLQBhM4DM-3z',
 };
