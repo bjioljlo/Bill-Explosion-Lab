@@ -73,11 +73,11 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 ## PR 預覽
 
-每個 PR 會由 Cloudflare Pages 自動建置一個預覽網址（Cloudflare 機器人會在 PR 留言附上連結），合併前可以先實際看效果。
+每個 PR 會由 Cloudflare Workers Builds 自動建置一個預覽網址（在 PR 的檢查項目或 Cloudflare 後台的 Previews 可以找到連結），合併前可以先實際看效果。設定檔是 `wrangler.jsonc`。
 
-- 預覽建置時環境變數 `CF_PAGES=1`，網站放在根目錄（`base: '/'`）
+- 在 Cloudflare 建置時有環境變數 `WORKERS_CI=1`，網站放在根目錄（`base: '/'`）
 - 預覽站不載入 GA4；canonical、分享圖、RSS 仍指向正式站
-- 本機模擬預覽：`CF_PAGES=1 npm run build && CF_PAGES=1 npm run preview`
+- 本機模擬預覽：`WORKERS_CI=1 npm run build && WORKERS_CI=1 npm run preview`
 
 ## 部署
 
