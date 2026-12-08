@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- 預設分享預覽圖的原始檔。用瀏覽器以 1200×630 開啟並截圖，存成 public/og-default.jpg（JPEG 品質 88）。 -->
+<html><head><meta charset="utf-8" />
+<style>
+  @font-face { font-family: Orbitron; font-weight: 800; src: url(../node_modules/@fontsource/orbitron/files/orbitron-latin-800-normal.woff2); }
+  @font-face { font-family: Orbitron; font-weight: 600; src: url(../node_modules/@fontsource/orbitron/files/orbitron-latin-600-normal.woff2); }
+  @font-face { font-family: JBM; src: url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; color: #e6e6f0; font-family: JBM, 'Noto Sans TC', 'WenQuanYi Zen Hei', sans-serif;
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(255,43,214,.35), transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(0,240,255,.28), transparent 55%),
+      linear-gradient(rgba(0,240,255,.07) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(0,240,255,.07) 1px, transparent 1px) 0 0 / 40px 40px,
+      #07060d;
+  }
+  body::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  .frame { position: absolute; inset: 36px; border: 2px solid rgba(0,240,255,.55);
+    clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 48px 100%, 0 calc(100% - 48px));
+    box-shadow: inset 0 0 40px rgba(0,240,255,.15); }
+  .content { position: absolute; left: 90px; right: 90px; top: 96px; }
+  .kicker { color: #ff2bd6; letter-spacing: .3em; font-size: 26px; }
+  h1 { font-family: Orbitron; font-weight: 800; font-size: 86px; line-height: 1.08; margin: 30px 0 0; color: #fff; letter-spacing: .02em;
+    text-shadow: -4px 0 #00f0ff, 4px 0 #ff2bd6, 0 0 30px rgba(255,43,214,.6); }
+  .sub { margin-top: 34px; font-size: 34px; color: #f8ef00; }
+  .sub .cur { display: inline-block; width: 18px; height: 34px; background: #00f0ff; vertical-align: -5px; margin-left: 8px; box-shadow: 0 0 12px #00f0ff; }
+  .url { position: absolute; left: 90px; bottom: 82px; font-size: 24px; color: #00f0ff; }
+  .tag { position: absolute; right: 90px; bottom: 76px; font-family: Orbitron; font-weight: 600; font-size: 22px; color: #07060d; background: #f8ef00; padding: 8px 18px; letter-spacing: .15em; }
+  .bar { position: absolute; left: 90px; top: 80px; width: 220px; height: 4px; background: linear-gradient(90deg, #00f0ff, transparent); }
+</style></head>
+<body>
+  <div class="frame"></div>
+  <div class="bar"></div>
+  <div class="content">
+    <div class="kicker">// SYSTEM ONLINE</div>
+    <h1>BILL<br />EXPLOSION LAB</h1>
+    <div class="sub">&gt; 作品集 × 技術文章<span class="cur"></span></div>
+  </div>
+  <div class="url">bjioljlo.github.io/Bill-Explosion-Lab</div>
+  <div class="tag">PORTFOLIO</div>
+</body></html>

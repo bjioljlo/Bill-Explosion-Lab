@@ -4,15 +4,11 @@ import '@fontsource/orbitron/800.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, GITHUB_URL } from '../consts';
+import SEO, { type SEOProps } from '../components/SEO.astro';
+import { SITE_TITLE, AUTHOR, GITHUB_URL } from '../consts';
 import { url } from '../utils';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-const { title, description = SITE_DESCRIPTION } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+type Props = SEOProps;
 const nav = [
   { href: url('/projects/'), label: '作品集' },
   { href: url('/blog/'), label: '文章' },
@@ -26,10 +22,7 @@ const current = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07060d" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <SEO {...Astro.props} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('/rss.xml')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
