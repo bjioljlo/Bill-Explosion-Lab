@@ -10,7 +10,7 @@ const skills = ['Unity', 'C#', 'Python', 'MongoDB', 'MySQL', 'Delphi', 'Visual S
 
 const experience = [
   {
-    period: '2017 – 現在',
+    period: '2017 – 2026',
     role: '遊戲程式設計師',
     org: '中華網龍股份有限公司',
     points: [
@@ -32,12 +32,8 @@ const experience = [
 
 const education = [{ period: '2014 – 2016', name: '電子系二技', org: '國立臺北科技大學' }];
 
-const certifications = [
-  { name: 'React 18 and Projects Course', org: 'Udemy', year: 2023 },
-  { name: 'Complete Web Development Bootcamp', org: 'Udemy', year: 2023 },
-];
 
-const interests = ['💻 軟體開發', '💼 創業', '📷 攝影', '📖 自我成長書籍'];
+const interests = ['💻 軟體開發', '💼 創業', '🤖 AI 科技', '📖 自我成長書籍', '🎬 看劇看動畫'];
 ---
 <BaseLayout title="關於" description="林家豪（Bill）：遊戲程式設計師，專長 Unity、C#、Delphi 與自動化工具開發。">
   <article class="prose about">
@@ -78,12 +74,6 @@ const interests = ['💻 軟體開發', '💼 創業', '📷 攝影', '📖 自�
       ))}
     </ul>
 
-    <h2>證書與課程</h2>
-    <ul>
-      {certifications.map((c) => (
-        <li><strong>{c.name}</strong> · <span class="org">{c.org}</span> · {c.year}</li>
-      ))}
-    </ul>
 
     <h2>語言與興趣</h2>
     <p>中文（臺灣）</p>
