@@ -1,14 +1,114 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GITHUB_URL } from '../consts';
+import { url } from '../utils';
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/bjioljlo';
+const EMAIL = 'bjioljlo@gmail.com';
+
+const skills = ['Unity', 'C#', 'Python', 'MongoDB', 'MySQL', 'Delphi', 'Visual Studio'];
+
+const experience = [
+  {
+    period: '2017 – 2026',
+    role: '遊戲程式設計師',
+    org: '中華網龍股份有限公司',
+    points: [
+      '遊戲伺服器與客戶端的維護、開發與上線（Delphi、Unity）',
+      '設計工具來解決或簡化遊戲開發流程中的問題',
+      '遊戲官網維護（IIS、C#、MySQL）',
+    ],
+  },
+  {
+    period: '2016 – 2017',
+    role: '遊戲程式設計師',
+    org: '八樂數位',
+    points: [
+      '依遊戲規則、劇情與玩法設計遊戲程式（Unity）',
+      '遊戲修改、測試與除錯（Unity）',
+    ],
+  },
+];
+
+const education = [{ period: '2014 – 2016', name: '電子系二技', org: '國立臺北科技大學' }];
+
+
+const interests = ['💻 軟體開發', '💼 創業', '🤖 AI 科技', '📖 自我成長書籍', '🎬 看劇看動畫'];
 ---
-<BaseLayout title="關於" description="關於 Bill">
-  <article class="prose">
-    <h1>關於我</h1>
-    <p>在這裡寫你的自我介紹、經歷和技能。（編輯 src/pages/about.astro）</p>
+<BaseLayout title="關於" description="林家豪（Bill）：遊戲程式設計師，專長 Unity、C#、Delphi 與自動化工具開發。">
+  <article class="prose about">
+    <header class="about-hero">
+      <img class="avatar" src={url('/images/avatar.png')} alt="Bill 的插畫頭像" width="606" height="900" />
+      <div>
+        <p class="kicker">// SOFTWARE DEVELOPER</p>
+        <h1>林家豪 <span class="alias">Bill</span></h1>
+        <p>
+          從 2016 年開始寫遊戲，一路做過 Unity 客戶端、Delphi 遊戲伺服器到遊戲官網後台。
+          喜歡把重複、容易出錯的工作做成工具或自動化流程，讓團隊和使用者都省下時間。
+          這個網站放我的作品與開發筆記。
+        </p>
+        <ul class="tags">{skills.map((s) => <li class="tag">{s}</li>)}</ul>
+      </div>
+    </header>
+
+    <h2>經歷</h2>
+    <ul class="timeline">
+      {experience.map((job) => (
+        <li>
+          <span class="period">{job.period}</span>
+          <div>
+            <strong>{job.role}</strong> · <span class="org">{job.org}</span>
+            <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h2>學歷</h2>
+    <ul class="timeline">
+      {education.map((e) => (
+        <li>
+          <span class="period">{e.period}</span>
+          <div><strong>{e.name}</strong> · <span class="org">{e.org}</span></div>
+        </li>
+      ))}
+    </ul>
+
+
+    <h2>語言與興趣</h2>
+    <p>中文（臺灣）</p>
+    <ul class="tags">{interests.map((i) => <li class="tag">{i}</li>)}</ul>
+
+    <h2>作品</h2>
+    <p>我做過的系統與工具整理在 <a href={url('/projects/')}>作品集</a>。</p>
+
     <h2>聯絡方式</h2>
     <ul>
+      <li>Email：<a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      <li>LinkedIn：<a href={LINKEDIN_URL}>{LINKEDIN_URL}</a></li>
       <li>GitHub：<a href={GITHUB_URL}>{GITHUB_URL}</a></li>
     </ul>
   </article>
 </BaseLayout>
+
+<style>
+  .about-hero { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: start; margin-bottom: 1rem; }
+  .avatar {
+    width: 9rem; height: auto; padding: 0.6rem;
+    background: #e6e6f0; border: 1px solid var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.35), 4px 4px 0 var(--magenta);
+  }
+  .about-hero h1 { margin-top: 0; }
+  .kicker { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; color: var(--magenta); letter-spacing: 0.1em; }
+  .alias { font-size: 0.6em; color: var(--yellow); }
+  .timeline { list-style: none; padding: 0; }
+  .timeline > li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dashed var(--border); }
+  .timeline ul { margin: 0.3rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+  .period { font-family: var(--font-mono); font-size: 0.85rem; color: var(--cyan); }
+  .org { color: var(--magenta); }
+  @media (max-width: 600px) {
+    .about-hero { grid-template-columns: 1fr; }
+    .avatar { width: 7rem; }
+    .timeline > li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>
