@@ -1,6 +1,6 @@
 # Bill Explosion Lab
 
-Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages。
+Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages。CI（建置檢查）在自己電腦上、Docker 容器裡的 self-hosted runner 執行。
 
 網址：https://bjioljlo.github.io/Bill-Explosion-Lab/
 
@@ -85,5 +85,33 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 ## 部署
 
-推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。
-第一次使用前，需在儲存庫 **Settings → Pages → Source** 選擇 **GitHub Actions**。
+推送到 `main` 後，`.github/workflows/deploy.yml` 會在 GitHub 的雲端機器上自動建置並發布到 GitHub Pages（Settings → Pages → Source 選 **GitHub Actions**）。
+
+## CI（在自己電腦上跑）
+
+`.github/workflows/ci.yml` 會在每次 push 和開 PR 到 `main` 時執行 `npm ci` + `npm run build`，確認網站建置得起來。
+它用 `runs-on: [self-hosted, linux, compose-runner]`，跑在自己電腦上 Docker 容器裡的 runner（設定在 `runner/`），和其他專案的 runner 用同一套標籤。外人 fork 來的 PR 不會在自己電腦上執行。
+
+### 第一次設定（只要做一次）
+
+個人帳號的 runner 只能服務一個儲存庫，所以這個專案要另外註冊一個 runner，但 token 可以沿用。
+
+1. **Docker Desktop** 已安裝並設定開機自動啟動（其他專案用過就不用再裝）。
+2. **token**：可以沿用其他專案 runner 用的 token，只要它能存取這個儲存庫（classic token 需 `repo` 權限；fine-grained token 的範圍要包含 `Bill-Explosion-Lab`，且有 **Administration：Read and write**）。不行的話就建一個新的。
+3. 把 `runner/.env.example` 複製成 `runner/.env`，填入 `GITHUB_PAT`。`.env` 不會被推上 GitHub。
+4. 在 `runner/` 資料夾執行：
+   ```bash
+   docker compose up -d --build
+   ```
+5. 到儲存庫 **Settings → Actions → Runners**，看到 `bill-docker-runner` 是綠色 **Idle** 就完成。
+
+| 要做的事 | 指令（在 `runner/` 資料夾） |
+| --- | --- |
+| 看 runner 紀錄 | `docker compose logs -f` |
+| 停止並從 GitHub 移除 runner | `docker compose down` |
+| 換新 token 後重新啟動 | 改 `.env` 後 `docker compose up -d --force-recreate` |
+| 更新 runner 版本 | 改 `Dockerfile` 的 `RUNNER_VERSION` 後 `docker compose up -d --build` |
+
+電腦關機或 runner 離線時，CI 會排隊等待，上線後自動接著跑。部署不受影響。
+
+> 這是公開儲存庫：請在 **Settings → Actions → General → Fork pull request workflows** 選 **Require approval for all external contributors**，外人的 PR 要你核准後才會在自己電腦上執行。這個 runner 也刻意不掛 Docker socket、以非 root 執行，和 teamservice_platform 的 runner 分開。

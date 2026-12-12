@@ -1,0 +1,10 @@
+services:
+  runner:
+    build: .
+    image: bill-explosion-lab-runner
+    container_name: bill-explosion-lab-runner
+    env_file: .env
+    # 電腦開機、Docker 啟動後自動跟著啟動；除非你手動停止
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
