@@ -1,6 +1,6 @@
 # Bill Explosion Lab
 
-Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，在自己電腦上建置後發布到 GitHub Pages（`gh-pages` 分支）。
+Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages，建置在自己電腦上的 self-hosted runner 執行。
 
 網址：https://bjioljlo.github.io/Bill-Explosion-Lab/
 
@@ -83,18 +83,25 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 - 預覽站不載入 GA4、不顯示留言區；canonical、分享圖、RSS 仍指向正式站
 - 本機模擬預覽：`WORKERS_CI=1 npm run build && WORKERS_CI=1 npm run preview`
 
-## 部署（在自己電腦上執行）
+## 部署
 
-網站不再用 GitHub Actions 建置，改在本機建置後把 `dist/` 推到 `gh-pages` 分支，GitHub Pages 直接發布那個分支。
+推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。建置跑在自己電腦上的 **self-hosted runner**（`runs-on: self-hosted`），不用 GitHub 的雲端機器。
+儲存庫 **Settings → Pages → Source** 維持 **GitHub Actions**。
 
-```bash
-git checkout main && git pull   # 先確定是最新的 main
-npm install                     # 第一次或套件有變動時
-npm run deploy                  # 建置 + 推到 gh-pages 分支
-```
+### 安裝 runner（只要做一次）
 
-推送後約 1 分鐘網站會更新。只把改動合併進 `main` 不會更新網站，要記得跑 `npm run deploy`。
+1. 到儲存庫 **Settings → Actions → Runners → New self-hosted runner**，選你的作業系統（Windows / macOS / Linux）。
+2. 照頁面上的 **Download** 指令下載並解壓縮 runner（建議放在 `C:\actions-runner` 或 `~/actions-runner`）。
+3. 照頁面上的 **Configure** 指令執行 `config.cmd`（Windows）或 `./config.sh`（macOS/Linux），指令裡已帶好一次性的 token。問題都按 Enter 用預設值即可。
+4. 設成常駐服務，開機就自動上線：
+   - Windows：在 config 時問「run as service?」回答 **Y**（需用系統管理員身分開 PowerShell）
+   - macOS：`./svc.sh install && ./svc.sh start`
+   - Linux：`sudo ./svc.sh install && sudo ./svc.sh start`
+5. 回到 **Settings → Actions → Runners**，看到 runner 狀態是綠色 **Idle** 就完成。
 
-- 需要 Node.js 22 以上，且這台電腦能 `git push` 到本儲存庫。
-- `--nojekyll` 會加上 `.nojekyll`，避免 GitHub 忽略 `_astro/` 資料夾（少了它網站會沒有樣式）。
-- 第一次使用：跑完一次 `npm run deploy` 後，到儲存庫 **Settings → Pages → Build and deployment → Source** 選 **Deploy from a branch**，分支選 **gh-pages**、資料夾 **/ (root)**，按 Save。
+### 注意
+
+- **不需要 Docker**。runner 直接在電腦上執行，workflow 會自動下載對應版本的 Node.js。
+- 電腦需要裝 **Git**；Windows 另外需要讓 `bash` 在 PATH 裡（安裝 Git for Windows 後，把 `C:\Program Files\Git\bin` 加到系統 PATH，再重開 runner 服務）。
+- 電腦關機或 runner 離線時，部署會排隊等待，上線後自動接著跑（排超過 24 小時會取消，到 Actions 頁按 Re-run 即可）。
+- 想手動重新部署：Actions → Deploy to GitHub Pages → **Run workflow**。

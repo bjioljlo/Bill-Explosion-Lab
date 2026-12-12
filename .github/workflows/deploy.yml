@@ -1,0 +1,36 @@
+name: Deploy to GitHub Pages
+
+# 建置與部署都在 Bill 自己電腦上的 self-hosted runner 執行（不用 GitHub 的雲端機器）。
+# 只在推到 main 或手動觸發時跑；PR（包含外人 fork 的 PR）不會在這台電腦上執行任何程式。
+# 電腦關機時工作會排隊等待，開機且 runner 上線後自動接著跑。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
