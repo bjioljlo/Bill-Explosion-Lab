@@ -6,7 +6,7 @@ set -euo pipefail
 : "${GITHUB_PAT:?請在 runner/.env 設定 GITHUB_PAT}"
 : "${REPO:?請在 runner/.env 設定 REPO，例如 bjioljlo/Bill-Explosion-Lab}"
 RUNNER_NAME="${RUNNER_NAME:-docker-runner}"
-RUNNER_LABELS="${RUNNER_LABELS:-docker}"
+RUNNER_LABELS="${RUNNER_LABELS:-compose-runner}"
 API="https://api.github.com/repos/${REPO}/actions/runners"
 
 get_token() {

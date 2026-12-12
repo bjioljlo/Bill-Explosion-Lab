@@ -1,6 +1,6 @@
 # Bill Explosion Lab
 
-Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages，建置在自己電腦上、Docker 容器裡的 self-hosted runner 執行。
+Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages。CI（建置檢查）在自己電腦上、Docker 容器裡的 self-hosted runner 執行。
 
 網址：https://bjioljlo.github.io/Bill-Explosion-Lab/
 
@@ -85,30 +85,25 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 ## 部署
 
-推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。建置跑在自己電腦上的 **self-hosted runner**，而且 runner 裝在 **Docker 容器**裡，和電腦本身隔開（設定在 `runner/`）。
-workflow 用 `runs-on: [self-hosted, docker]`，只會交給這台 Docker runner 執行。儲存庫 **Settings → Pages → Source** 維持 **GitHub Actions**。
+推送到 `main` 後，`.github/workflows/deploy.yml` 會在 GitHub 的雲端機器上自動建置並發布到 GitHub Pages（Settings → Pages → Source 選 **GitHub Actions**）。
+
+## CI（在自己電腦上跑）
+
+`.github/workflows/ci.yml` 會在每次 push 和開 PR 到 `main` 時執行 `npm ci` + `npm run build`，確認網站建置得起來。
+它用 `runs-on: [self-hosted, linux, compose-runner]`，跑在自己電腦上 Docker 容器裡的 runner（設定在 `runner/`），和其他專案的 runner 用同一套標籤。外人 fork 來的 PR 不會在自己電腦上執行。
 
 ### 第一次設定（只要做一次）
 
-1. **安裝 Docker Desktop**：<https://www.docker.com/products/docker-desktop/>
-   - Windows：安裝時勾選使用 **WSL 2**（依提示重開機）。
-   - Mac：依晶片下載 Apple Silicon 或 Intel 版本，兩種都支援。
-   - 打開 Docker Desktop → Settings → General，勾選 **Start Docker Desktop when you sign in**，開機後 runner 才會自動上線。
-2. **建立 token**：GitHub 右上角頭像 → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
-   - Repository access：**Only select repositories** → 選 `Bill-Explosion-Lab`
-   - Permissions → Repository permissions → **Administration：Read and write**（用來註冊 runner）
-   - 到期日自己決定，過期後要換新 token（見下方）。
-3. **填設定檔**：把 `runner/.env.example` 複製成 `runner/.env`，在 `GITHUB_PAT=` 後面貼上 token。`.env` 已被 `.gitignore` 排除，不會被推上 GitHub。
-4. **啟動**：在專案資料夾開終端機（Windows 用 PowerShell，Mac 用「終端機」），執行：
+個人帳號的 runner 只能服務一個儲存庫，所以這個專案要另外註冊一個 runner，但 token 可以沿用。
+
+1. **Docker Desktop** 已安裝並設定開機自動啟動（其他專案用過就不用再裝）。
+2. **token**：可以沿用其他專案 runner 用的 token，只要它能存取這個儲存庫（classic token 需 `repo` 權限；fine-grained token 的範圍要包含 `Bill-Explosion-Lab`，且有 **Administration：Read and write**）。不行的話就建一個新的。
+3. 把 `runner/.env.example` 複製成 `runner/.env`，填入 `GITHUB_PAT`。`.env` 不會被推上 GitHub。
+4. 在 `runner/` 資料夾執行：
    ```bash
-   cd runner
    docker compose up -d --build
    ```
-5. **確認**：到儲存庫 **Settings → Actions → Runners**，看到 `bill-docker-runner` 狀態是綠色 **Idle** 就完成。
-
-### 平常怎麼用
-
-不用做任何事。合併進 `main` 會自動部署；想手動重跑：Actions → Deploy to GitHub Pages → **Run workflow**。
+5. 到儲存庫 **Settings → Actions → Runners**，看到 `bill-docker-runner` 是綠色 **Idle** 就完成。
 
 | 要做的事 | 指令（在 `runner/` 資料夾） |
 | --- | --- |
@@ -117,8 +112,4 @@ workflow 用 `runs-on: [self-hosted, docker]`，只會交給這台 Docker runner
 | 換新 token 後重新啟動 | 改 `.env` 後 `docker compose up -d --force-recreate` |
 | 更新 runner 版本 | 改 `Dockerfile` 的 `RUNNER_VERSION` 後 `docker compose up -d --build` |
 
-### 注意
-
-- 電腦關機或 Docker 沒開時，部署會排隊等待，上線後自動接著跑（排超過 24 小時會取消，到 Actions 頁按 Re-run）。
-- workflow 只在推到 `main` 或手動觸發時跑，PR（含別人 fork 的 PR）不會在你的電腦上執行任何程式。
-- token 可以管理這個儲存庫的設定，不要外流；只放在 `runner/.env`。
+電腦關機或 runner 離線時，CI 會排隊等待，上線後自動接著跑。部署不受影響。
