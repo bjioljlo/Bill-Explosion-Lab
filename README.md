@@ -113,3 +113,5 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 | 更新 runner 版本 | 改 `Dockerfile` 的 `RUNNER_VERSION` 後 `docker compose up -d --build` |
 
 電腦關機或 runner 離線時，CI 會排隊等待，上線後自動接著跑。部署不受影響。
+
+> 這是公開儲存庫：請在 **Settings → Actions → General → Fork pull request workflows** 選 **Require approval for all external contributors**，外人的 PR 要你核准後才會在自己電腦上執行。這個 runner 也刻意不掛 Docker socket、以非 root 執行，和 teamservice_platform 的 runner 分開。
