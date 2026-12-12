@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# 建置與部署都在 Bill 自己電腦上的 self-hosted runner 執行（不用 GitHub 的雲端機器）。
+# 建置與部署都在 Bill 自己電腦上、Docker 容器裡的 self-hosted runner 執行（設定在 runner/）。
 # 只在推到 main 或手動觸發時跑；PR（包含外人 fork 的 PR）不會在這台電腦上執行任何程式。
 # 電腦關機時工作會排隊等待，開機且 runner 上線後自動接著跑。
 
@@ -20,14 +20,14 @@ concurrency:
 
 jobs:
   build:
-    runs-on: self-hosted
+    runs-on: [self-hosted, docker]
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
 
   deploy:
     needs: build
-    runs-on: self-hosted
+    runs-on: [self-hosted, docker]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

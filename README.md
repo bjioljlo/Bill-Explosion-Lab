@@ -1,6 +1,6 @@
 # Bill Explosion Lab
 
-Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages，建置在自己電腦上的 self-hosted runner 執行。
+Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages，建置在自己電腦上、Docker 容器裡的 self-hosted runner 執行。
 
 網址：https://bjioljlo.github.io/Bill-Explosion-Lab/
 
@@ -85,23 +85,40 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 ## 部署
 
-推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。建置跑在自己電腦上的 **self-hosted runner**（`runs-on: self-hosted`），不用 GitHub 的雲端機器。
-儲存庫 **Settings → Pages → Source** 維持 **GitHub Actions**。
+推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。建置跑在自己電腦上的 **self-hosted runner**，而且 runner 裝在 **Docker 容器**裡，和電腦本身隔開（設定在 `runner/`）。
+workflow 用 `runs-on: [self-hosted, docker]`，只會交給這台 Docker runner 執行。儲存庫 **Settings → Pages → Source** 維持 **GitHub Actions**。
 
-### 安裝 runner（只要做一次）
+### 第一次設定（只要做一次）
 
-1. 到儲存庫 **Settings → Actions → Runners → New self-hosted runner**，選你的作業系統（Windows / macOS / Linux）。
-2. 照頁面上的 **Download** 指令下載並解壓縮 runner（建議放在 `C:\actions-runner` 或 `~/actions-runner`）。
-3. 照頁面上的 **Configure** 指令執行 `config.cmd`（Windows）或 `./config.sh`（macOS/Linux），指令裡已帶好一次性的 token。問題都按 Enter 用預設值即可。
-4. 設成常駐服務，開機就自動上線：
-   - Windows：在 config 時問「run as service?」回答 **Y**（需用系統管理員身分開 PowerShell）
-   - macOS：`./svc.sh install && ./svc.sh start`
-   - Linux：`sudo ./svc.sh install && sudo ./svc.sh start`
-5. 回到 **Settings → Actions → Runners**，看到 runner 狀態是綠色 **Idle** 就完成。
+1. **安裝 Docker Desktop**：<https://www.docker.com/products/docker-desktop/>
+   - Windows：安裝時勾選使用 **WSL 2**（依提示重開機）。
+   - Mac：依晶片下載 Apple Silicon 或 Intel 版本，兩種都支援。
+   - 打開 Docker Desktop → Settings → General，勾選 **Start Docker Desktop when you sign in**，開機後 runner 才會自動上線。
+2. **建立 token**：GitHub 右上角頭像 → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
+   - Repository access：**Only select repositories** → 選 `Bill-Explosion-Lab`
+   - Permissions → Repository permissions → **Administration：Read and write**（用來註冊 runner）
+   - 到期日自己決定，過期後要換新 token（見下方）。
+3. **填設定檔**：把 `runner/.env.example` 複製成 `runner/.env`，在 `GITHUB_PAT=` 後面貼上 token。`.env` 已被 `.gitignore` 排除，不會被推上 GitHub。
+4. **啟動**：在專案資料夾開終端機（Windows 用 PowerShell，Mac 用「終端機」），執行：
+   ```bash
+   cd runner
+   docker compose up -d --build
+   ```
+5. **確認**：到儲存庫 **Settings → Actions → Runners**，看到 `bill-docker-runner` 狀態是綠色 **Idle** 就完成。
+
+### 平常怎麼用
+
+不用做任何事。合併進 `main` 會自動部署；想手動重跑：Actions → Deploy to GitHub Pages → **Run workflow**。
+
+| 要做的事 | 指令（在 `runner/` 資料夾） |
+| --- | --- |
+| 看 runner 紀錄 | `docker compose logs -f` |
+| 停止並從 GitHub 移除 runner | `docker compose down` |
+| 換新 token 後重新啟動 | 改 `.env` 後 `docker compose up -d --force-recreate` |
+| 更新 runner 版本 | 改 `Dockerfile` 的 `RUNNER_VERSION` 後 `docker compose up -d --build` |
 
 ### 注意
 
-- **不需要 Docker**。runner 直接在電腦上執行，workflow 會自動下載對應版本的 Node.js。
-- 電腦需要裝 **Git**；Windows 另外需要讓 `bash` 在 PATH 裡（安裝 Git for Windows 後，把 `C:\Program Files\Git\bin` 加到系統 PATH，再重開 runner 服務）。
-- 電腦關機或 runner 離線時，部署會排隊等待，上線後自動接著跑（排超過 24 小時會取消，到 Actions 頁按 Re-run 即可）。
-- 想手動重新部署：Actions → Deploy to GitHub Pages → **Run workflow**。
+- 電腦關機或 Docker 沒開時，部署會排隊等待，上線後自動接著跑（排超過 24 小時會取消，到 Actions 頁按 Re-run）。
+- workflow 只在推到 `main` 或手動觸發時跑，PR（含別人 fork 的 PR）不會在你的電腦上執行任何程式。
+- token 可以管理這個儲存庫的設定，不要外流；只放在 `runner/.env`。
