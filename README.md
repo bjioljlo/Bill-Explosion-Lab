@@ -1,6 +1,6 @@
 # Bill Explosion Lab
 
-Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，透過 GitHub Actions 部署到 GitHub Pages。
+Bill 的作品集兼部落格，用 [Astro](https://astro.build) 建置，在自己電腦上建置後發布到 GitHub Pages（`gh-pages` 分支）。
 
 網址：https://bjioljlo.github.io/Bill-Explosion-Lab/
 
@@ -83,7 +83,18 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 - 預覽站不載入 GA4、不顯示留言區；canonical、分享圖、RSS 仍指向正式站
 - 本機模擬預覽：`WORKERS_CI=1 npm run build && WORKERS_CI=1 npm run preview`
 
-## 部署
+## 部署（在自己電腦上執行）
 
-推送到 `main` 後，`.github/workflows/deploy.yml` 會自動建置並發布。
-第一次使用前，需在儲存庫 **Settings → Pages → Source** 選擇 **GitHub Actions**。
+網站不再用 GitHub Actions 建置，改在本機建置後把 `dist/` 推到 `gh-pages` 分支，GitHub Pages 直接發布那個分支。
+
+```bash
+git checkout main && git pull   # 先確定是最新的 main
+npm install                     # 第一次或套件有變動時
+npm run deploy                  # 建置 + 推到 gh-pages 分支
+```
+
+推送後約 1 分鐘網站會更新。只把改動合併進 `main` 不會更新網站，要記得跑 `npm run deploy`。
+
+- 需要 Node.js 22 以上，且這台電腦能 `git push` 到本儲存庫。
+- `--nojekyll` 會加上 `.nojekyll`，避免 GitHub 忽略 `_astro/` 資料夾（少了它網站會沒有樣式）。
+- 第一次使用：跑完一次 `npm run deploy` 後，到儲存庫 **Settings → Pages → Build and deployment → Source** 選 **Deploy from a branch**，分支選 **gh-pages**、資料夾 **/ (root)**，按 Save。

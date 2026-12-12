@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "astro build && gh-pages -d dist --nojekyll -m \"部署網站\""
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -14,5 +15,8 @@
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/orbitron": "^5.3.1",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
