@@ -33,6 +33,6 @@ export const PROD_BASE = '/Bill-Explosion-Lab';
  * url 留空時，「我想試用」按鈕會改成捲到下方留言區報名。
  */
 export const TRIAL_FORM = {
-  url: '',
-  projectEntry: '',
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSeuz_hYTnfZhTAAtwjFrgI89tpv4GQvSfXf3mClQU2oUb-O1A/viewform',
+  projectEntry: 'entry.1676850151',
 };
