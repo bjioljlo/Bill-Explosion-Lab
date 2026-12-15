@@ -1,0 +1,52 @@
+---
+// 作品頁底部的「我想試用」區塊：有 Google 表單就連過去（並預填作品名稱），沒有就請讀者在留言區報名。
+import type { CollectionEntry } from 'astro:content';
+import { TRIAL_FORM } from '../consts';
+
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const { title, trial } = project.data;
+
+let href = '#comments';
+if (TRIAL_FORM.url) {
+  const u = new URL(TRIAL_FORM.url);
+  if (TRIAL_FORM.projectEntry) {
+    u.searchParams.set('usp', 'pp_url');
+    u.searchParams.set(TRIAL_FORM.projectEntry, title);
+  }
+  href = u.href;
+}
+const external = Boolean(TRIAL_FORM.url);
+---
+{trial && (
+  <section class="trial" aria-labelledby="trial-title">
+    <p class="trial-kicker mono">&gt; RECRUITING_BETA_TESTERS<span class="cursor"></span></p>
+    <h2 id="trial-title">我想試用</h2>
+    <p class="trial-pitch">{trial.pitch}</p>
+    <p class="trial-label mono">// 特別適合</p>
+    <ul class="trial-audience">
+      {trial.audience.map((a) => <li>{a}</li>)}
+    </ul>
+    {trial.perks && <p class="trial-perks"><span class="mono">BONUS ▸</span> {trial.perks}</p>}
+    <a
+      class="trial-btn"
+      href={href}
+      data-project={project.id}
+      {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+    >
+      {external ? '填表報名試用 →' : '在下方留言報名試用 ↓'}
+    </a>
+    <p class="trial-note muted mono">
+      {external ? '約 1 分鐘填完，不用註冊帳號；名額有限，我會親自聯絡你。' : '留下你的情況，我會回覆你。'}
+    </p>
+  </section>
+)}
+<script>
+  // 記錄「我想試用」點擊到 GA4（沒有載入 GA4 時什麼都不做）
+  document.querySelectorAll<HTMLAnchorElement>('.trial-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      gtag?.('event', 'trial_signup_click', { project: btn.dataset.project });
+    });
+  });
+</script>

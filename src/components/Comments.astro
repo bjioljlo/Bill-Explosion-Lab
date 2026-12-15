@@ -9,7 +9,7 @@ const theme = prodURL('/giscus-cyberpunk.css', Astro.site);
 const enabled = GISCUS.categoryId && !import.meta.env.IS_PREVIEW;
 ---
 {enabled && (
-  <section class="comments" aria-label="留言">
+  <section class="comments" id="comments" aria-label="留言">
     <h2>留言</h2>
     <p class="muted mono comments-hint">&gt; 使用 GitHub 帳號登入即可留言，留言會存在本站的 GitHub Discussions。</p>
     <script
