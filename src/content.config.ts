@@ -32,6 +32,14 @@ const projects = defineCollection({
     // 選填：分享預覽圖，站內路徑（放在 public/）或完整網址，建議 1200×630
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // 選填：徵求試用者。有填就會在作品頁底部顯示「我想試用」區塊，卡片也會標上「徵求試用」
+    trial: z
+      .object({
+        audience: z.array(z.string()).min(1), // 適合誰來試，例如「早市擺攤的長輩」
+        pitch: z.string(), // 一句話邀請
+        perks: z.string().optional(), // 試用者能得到什麼
+      })
+      .optional(),
   }),
 });
 

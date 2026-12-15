@@ -24,3 +24,15 @@ export const GISCUS = {
 
 /** 正式站的 base 路徑（GitHub Pages）。PR 預覽時網站在根目錄，但 canonical 等網址仍指向正式站。 */
 export const PROD_BASE = '/Bill-Explosion-Lab';
+
+/**
+ * 作品試用報名表（Google 表單）。
+ * url：表單的公開網址（https://docs.google.com/forms/d/e/…/viewform）。
+ * projectEntry：表單裡「想試用哪個作品」題目的 entry 編號（例如 entry.123456789），
+ *   會自動帶入作品名稱；取得方式：表單 → ⋮ → 取得預先填入的連結。留空就不預填。
+ * url 留空時，「我想試用」按鈕會改成捲到下方留言區報名。
+ */
+export const TRIAL_FORM = {
+  url: '',
+  projectEntry: '',
+};

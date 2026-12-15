@@ -6,6 +6,7 @@ interface Props { project: CollectionEntry<'projects'>; }
 const { project } = Astro.props;
 ---
 <a class="card" href={url(`/projects/${project.id}/`)}>
+  {project.data.trial && <span class="card-badge mono">徵求試用</span>}
   <h3>{project.data.title}</h3>
   <p>{project.data.summary}</p>
   {project.data.tech.length > 0 && (

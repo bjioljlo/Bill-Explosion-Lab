@@ -114,6 +114,10 @@ h2::before { content: '// '; color: var(--magenta); }
 .card::before { content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 2px; background: linear-gradient(90deg, var(--cyan), transparent); }
 .card:hover { color: var(--fg); text-shadow: none; border-color: var(--cyan); box-shadow: 0 0 22px rgba(0, 240, 255, 0.35); transform: translateY(-2px); }
 .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--cyan); }
+.card-badge {
+  display: inline-block; margin-bottom: 0.5rem; padding: 0.05rem 0.5rem; font-size: 0.7rem; letter-spacing: 0.08em;
+  color: #000; background: var(--magenta); box-shadow: 0 0 10px rgba(255, 43, 214, 0.6);
+}
 .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
 /* ---------- 標籤 ---------- */
@@ -158,3 +162,26 @@ a.tag:hover { color: #000; background: var(--yellow); text-shadow: none; }
 .comments { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 .comments-hint { font-size: 0.8rem; margin: -0.5rem 0 1.5rem; }
 .comments .giscus { min-height: 12rem; }
+
+/* ---------- 作品試用報名 ---------- */
+.trial {
+  position: relative; margin: 3rem 0 1rem; padding: 1.5rem 1.4rem 1.3rem;
+  background: linear-gradient(135deg, rgba(255, 43, 214, 0.1), rgba(0, 240, 255, 0.06)), var(--card);
+  border: 1px solid var(--magenta); box-shadow: 0 0 24px rgba(255, 43, 214, 0.25);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.trial h2 { margin-top: 0.2rem; }
+.trial-kicker { margin: 0; color: var(--magenta); font-size: 0.75rem; letter-spacing: 0.15em; }
+.trial-pitch { font-size: 1.05rem; margin: 0.6rem 0 1rem; }
+.trial-label { margin: 0 0 0.4rem; color: var(--cyan); font-size: 0.8rem; }
+.trial-audience { margin: 0 0 1rem; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.trial-audience li { padding: 0.2rem 0.7rem; font-size: 0.9rem; border: 1px solid rgba(0, 240, 255, 0.5); background: rgba(0, 240, 255, 0.06); }
+.trial-perks { margin: 0 0 1.2rem; font-size: 0.92rem; }
+.trial-perks .mono { color: var(--yellow); }
+.trial-btn {
+  display: inline-block; padding: 0.75rem 1.5rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.05em;
+  color: #000; background: var(--yellow); border: 1px solid var(--yellow); box-shadow: 0 0 16px rgba(248, 239, 0, 0.55);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.trial-btn:hover { color: #000; text-shadow: none; background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 22px var(--cyan); transform: translateY(-2px); }
+.trial-note { margin: 0.8rem 0 0; font-size: 0.78rem; }
