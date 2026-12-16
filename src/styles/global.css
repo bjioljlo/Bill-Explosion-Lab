@@ -150,7 +150,7 @@ a.tag:hover { color: #000; background: var(--yellow); text-shadow: none; }
 /* ---------- 文章內文 ---------- */
 .prose { font-size: 1.02rem; }
 .prose h2::before { content: '# '; }
-.prose img { max-width: 100%; border: 1px solid var(--border); }
+.prose img { max-width: 100%; height: auto; border: 1px solid var(--border); }
 .prose code { font-family: var(--font-mono); font-size: 0.88em; color: var(--yellow); background: rgba(248, 239, 0, 0.07); padding: 0.1em 0.35em; }
 .prose pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--border); border-left: 3px solid var(--cyan); background: #0b0a16 !important; }
 .prose pre code { color: inherit; background: none; padding: 0; }
