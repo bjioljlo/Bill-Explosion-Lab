@@ -58,6 +58,7 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 | `/blog/` | 文章列表，可用標籤篩選 |
 | `/blog/?tag=<標籤>` | 直接開啟某個標籤的篩選結果（可分享） |
 | `/about/` | 關於我 |
+| `/privacy/easyelder-pos/` | 「簡易賣貨記帳」App 的隱私權政策（內容在 `src/legal/`，與 App 內的政策一起更新） |
 | `/rss.xml` | RSS 訂閱 |
 
 ## SEO 與分享預覽

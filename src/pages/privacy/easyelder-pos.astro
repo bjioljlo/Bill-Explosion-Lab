@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// 與 App 內建的政策是同一份文字（easyelder_pos 的 docs/product/privacy-policy.md），兩邊要一起改
+import { Content } from '../../legal/easyelder-pos-privacy.md';
+---
+<BaseLayout title="簡易賣貨記帳 隱私權政策" description="「簡易賣貨記帳」App 的隱私權政策：資料只存在您自己的裝置上，開發者不會收到。">
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
