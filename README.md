@@ -70,7 +70,7 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 
 ## 網站分析
 
-使用 Google Analytics 4。在 `src/consts.ts` 的 `GA4_MEASUREMENT_ID` 填入評估 ID（G- 開頭）就會啟用，留空則不載入。只在正式建置時啟用，本機開發不會計入流量。
+使用 Google Analytics 4。在 `src/consts.ts` 的 `GA4_MEASUREMENT_ID` 填入評估 ID（G- 開頭）就會啟用，留空則不載入。只在正式建置時啟用，本機開發不會計入流量。`/privacy/` 底下的隱私權政策頁一律不載入。
 
 ## 留言
 

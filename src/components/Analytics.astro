@@ -1,8 +1,11 @@
 ---
 // Google Analytics 4：只在正式站的正式建置、且有設定評估 ID 時載入（PR 預覽不載入）。
+// 隱私權政策頁（/privacy/ 底下）一律不載入：政策寫明沒有追蹤工具，避免誤會。
 import { GA4_MEASUREMENT_ID } from '../consts';
+import { url } from '../utils';
 
-const id = import.meta.env.PROD && !import.meta.env.IS_PREVIEW ? GA4_MEASUREMENT_ID : '';
+const isPrivacyPage = Astro.url.pathname.startsWith(url('/privacy/'));
+const id = import.meta.env.PROD && !import.meta.env.IS_PREVIEW && !isPrivacyPage ? GA4_MEASUREMENT_ID : '';
 ---
 {id && (
   <>
