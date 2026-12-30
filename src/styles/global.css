@@ -92,6 +92,16 @@ h2::before { content: '// '; color: var(--magenta); }
 @media (prefers-reduced-motion: reduce) { .glitch::before, .glitch::after { animation: none; opacity: 0; } .cursor { animation: none; } }
 
 .hero { padding: 1.5rem 0 0.5rem; }
+/* 代表角色 Goldie */
+.goldie { display: block; height: auto; filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.35)); }
+.hero-goldie { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.hero-goldie .goldie { flex: none; width: 10rem; }
+@media (max-width: 40rem) {
+  .hero-goldie { flex-direction: column-reverse; align-items: flex-start; gap: 0.5rem; }
+  .hero-goldie .goldie { width: 6.5rem; }
+}
+.not-found { text-align: center; padding-top: 1rem; }
+.not-found .goldie { width: 11rem; margin: 0 auto 1rem; }
 .hero .kicker { font-family: var(--font-mono); color: var(--magenta); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; }
 .cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.15em; background: var(--cyan); margin-left: 0.15em; animation: blink 1s steps(1) infinite; box-shadow: 0 0 8px var(--cyan); }
 @keyframes blink { 50% { opacity: 0; } }

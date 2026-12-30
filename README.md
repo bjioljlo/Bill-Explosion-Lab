@@ -61,6 +61,14 @@ image: '/og/my-project.jpg'      # 選填：分享預覽圖
 | `/privacy/easyelder-pos/` | 「簡易賣貨記帳」App 的隱私權政策（內容在 `src/legal/`，與 App 內的政策一起更新） |
 | `/rss.xml` | RSS 訂閱 |
 
+## 代表角色 Goldie
+
+網站圖示和頁面插圖用 Bill 的代表角色 Goldie（戴紅色尖角墨鏡的賽博龐克黃金獵犬）。
+
+- `public/favicon.svg`、`public/favicon-32.png`、`public/apple-touch-icon.png`：網站圖示（分頁、手機主畫面）
+- `public/images/goldie/goldie-grin.svg`：首頁打招呼（咧嘴笑）
+- `public/images/goldie/goldie-surprised.svg`：404 頁（嚇一跳）
+
 ## SEO 與分享預覽
 
 - 每頁自動產生 title、description、canonical、Open Graph、Twitter Card 與 JSON-LD 結構化資料（`src/components/SEO.astro`）。

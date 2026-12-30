@@ -11,10 +11,13 @@ const shown = (featured.length > 0 ? featured : projects).slice(0, 4);
 const posts = (await getPosts()).slice(0, 5);
 ---
 <BaseLayout>
-  <section class="hero">
-    <div class="kicker">// SYSTEM ONLINE</div>
-    <h1><span class="glitch" data-text="嗨，我是 Bill">嗨，我是 Bill</span><span class="cursor"></span></h1>
-    <p class="muted">這裡是放我的作品和文章，我愛po啥po啥，you can you do . no can you be be.</p>
+  <section class="hero hero-goldie">
+    <div>
+      <div class="kicker">// SYSTEM ONLINE</div>
+      <h1><span class="glitch" data-text="嗨，我是 Bill">嗨，我是 Bill</span><span class="cursor"></span></h1>
+      <p class="muted">這裡是放我的作品和文章，我愛po啥po啥，you can you do . no can you be be.</p>
+    </div>
+    <img class="goldie" src={url('/images/goldie/goldie-grin.svg')} alt="Bill 的代表角色 Goldie：戴紅色尖角墨鏡的黃金獵犬，正咧嘴笑" width="200" height="200" />
   </section>
 
   <h2>精選作品</h2>

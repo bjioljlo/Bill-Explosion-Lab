@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../utils';
 ---
 <BaseLayout title="找不到頁面" noindex>
-  <h1>404：找不到這個頁面</h1>
-  <p><a href={url('/')}>回首頁</a></p>
+  <div class="not-found">
+    <img class="goldie" src={url('/images/goldie/goldie-surprised.svg')} alt="Goldie 嚇了一跳" width="200" height="200" />
+    <h1>404：找不到這個頁面</h1>
+    <p><a href={url('/')}>回首頁</a></p>
+  </div>
 </BaseLayout>
